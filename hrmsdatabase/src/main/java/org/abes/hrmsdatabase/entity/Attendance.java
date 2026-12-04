@@ -1,5 +1,6 @@
 package org.abes.hrmsdatabase.entity;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -21,6 +22,7 @@ public class Attendance {
     private Employee employee;
 
     @Column(nullable = false)
+    @JsonAlias("attendanceDate")
     private LocalDate attendancedate;
 
     private LocalDateTime inTime;
@@ -47,7 +49,7 @@ public class Attendance {
         return attendanceId;
     }
 
-    public void setAttendanceId(long attendanceId) {
+    public void setAttendanceId(Long attendanceId) {
         this.attendanceId = attendanceId;
     }
 

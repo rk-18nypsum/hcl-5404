@@ -17,6 +17,8 @@ public interface AttendanceRepository extends JpaRepository<Attendance, Long> {
 
 	List<Attendance> findByEmployee_EmpId(long empId);
 
+	void deleteByEmployee_EmpId(long empId);
+
 	@Query("""
                 SELECT COUNT(DISTINCT a.attendancedate)
                 FROM attendance a
