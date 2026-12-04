@@ -1,7 +1,7 @@
 package org.abes.hrmsdatabase.controller;
 
 import org.abes.hrmsdatabase.entity.Attendance;
-import org.abes.hrmsdatabase.service.AttendenceService;
+import org.abes.hrmsdatabase.service.AttendanceService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,16 +13,16 @@ import java.util.Optional;
 @RequestMapping("/v1/user/attendance")
 public class AttendanceController {
     @Autowired
-    private AttendenceService attendenceService;
+    private AttendanceService attendenceService;
 
     @PostMapping("/markattendance")
     public String markAttendance(@RequestBody Attendance attendance){
-        return attendenceService.markAttendence(attendance);
+        return attendenceService.markAttendance(attendance);
     }
 
     @GetMapping("/getall")
     public List<Attendance> getAllAttendance(){
-        return attendenceService.getAllAttendence();
+        return attendenceService.getAllAttendance();
     }
 
     @GetMapping("/getbyid/{id}")

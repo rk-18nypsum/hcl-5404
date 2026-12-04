@@ -1,74 +1,56 @@
 package org.abes.hrmsdatabase.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
+@Table(name = "employee")
 public class Employee {
+
     @Id
-    private  long emp_id;
-    private  String emp_name;
-    private  String stack;
-    private  String email;
-    private  String password;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "emp_id")
+    private Long empId;
 
-    public Employee(long emp_id, String emp_name, String stack, String designation) {
-        this.emp_id = emp_id;
-        this.emp_name = emp_name;
-        this.stack = stack;
-        this.designation = designation;
-    }
-
-    public Employee(long emp_id, String emp_name, String email, String designation, String stack, String password) {
-        this.emp_id = emp_id;
-        this.emp_name = emp_name;
-        this.email = email;
-        this.designation = designation;
-        this.stack = stack;
-        this.password = password;
-    }
-
+    private String empName;
     private String designation;
+    private String stack;
+    private String email;
+    private String password;
 
-    // Solution: Default (no-arg) constructor add karein
+    // Default Constructor (Required by JPA)
     public Employee() {
     }
 
-
-    public long getEmp_id() {
-        return emp_id;
-    }
-
-    public void setEmp_id(long emp_id) {
-        this.emp_id = emp_id;
-    }
-
-    @Override
-    public String toString() {
-        return "Employee{" +
-                "emp_id=" + emp_id +
-                ", emp_name='" + emp_name + '\'' +
-                ", email='" + email + '\'' +
-                ", designation='" + designation + '\'' +
-                ", stack='" + stack + '\'' +
-                ", password='" + password + '\'' +
-                '}';
-    }
-
-    public String getEmp_name() {
-        return emp_name;
-    }
-
-    public void setEmp_name(String emp_name) {
-        this.emp_name = emp_name;
-    }
-
-    public String getStack() {
-        return stack;
-    }
-
-    public void setStack(String stack) {
+    // Parameterized Constructor
+    public Employee(Long empId, String empName, String designation, String stack, String email, String password) {
+        this.empId = empId;
+        this.empName = empName;
+        this.designation = designation;
         this.stack = stack;
+        this.email = email;
+        this.password = password;
+    }
+
+    // Getters and Setters
+    public Long getEmpId() {
+        return empId;
+    }
+
+    public void setEmpId(Long empId) {
+        this.empId = empId;
+    }
+
+    public String getEmpName() {
+        return empName;
+    }
+
+    public void setEmpName(String empName) {
+        this.empName = empName;
     }
 
     public String getDesignation() {
@@ -77,6 +59,14 @@ public class Employee {
 
     public void setDesignation(String designation) {
         this.designation = designation;
+    }
+
+    public String getStack() {
+        return stack;
+    }
+
+    public void setStack(String stack) {
+        this.stack = stack;
     }
 
     public String getEmail() {
@@ -94,5 +84,4 @@ public class Employee {
     public void setPassword(String password) {
         this.password = password;
     }
-
 }

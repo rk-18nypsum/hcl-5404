@@ -1,17 +1,19 @@
-
 package org.abes.hrmsdatabase.entity;
 
 import jakarta.persistence.*;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "attendance")
+@Entity(name="attendance")
 public class Attendance {
 
+    public Attendance(){
+
+    }
     @Id
+    @Column(name="attendanceid", nullable = false, unique = true)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "attendanceid")
     private Long attendanceId;
 
     @ManyToOne(fetch = FetchType.EAGER)
@@ -23,16 +25,8 @@ public class Attendance {
 
     private LocalDateTime inTime;
     private LocalDateTime outTime;
-    private String comment;
 
-    public Attendance() {
-    }
-
-    public Attendance(Long attendanceId, Employee employee,
-                      LocalDate attendancedate,
-                      LocalDateTime inTime,
-                      LocalDateTime outTime,
-                      String comment) {
+    public Attendance(Long attendanceId, Employee employee, LocalDate attendancedate, LocalDateTime inTime, LocalDateTime outTime, String comment) {
         this.attendanceId = attendanceId;
         this.employee = employee;
         this.attendancedate = attendancedate;
@@ -41,11 +35,19 @@ public class Attendance {
         this.comment = comment;
     }
 
+    public String getComment() {
+        return comment;
+    }
+
+    public void setComment(String comment) {
+        this.comment = comment;
+    }
+
     public Long getAttendanceId() {
         return attendanceId;
     }
 
-    public void setAttendanceId(Long attendanceId) {
+    public void setAttendanceId(long attendanceId) {
         this.attendanceId = attendanceId;
     }
 
@@ -81,11 +83,8 @@ public class Attendance {
         this.outTime = outTime;
     }
 
-    public String getComment() {
-        return comment;
-    }
+    private String comment;
 
-    public void setComment(String comment) {
-        this.comment = comment;
-    }
+
+
 }

@@ -8,32 +8,37 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-
 @Service
 public class EmployeeService {
     @Autowired
     private EmployeeRepository employeeRepository;
 
-    public String createNewEmployee(Employee newEmp){
-//        Employee empl =new Employee(400,"Ram","FSD","Teacher");
+    public String createNewEmployee(Employee newEmp) {
         employeeRepository.save(newEmp);
-
-
         return "Employee is added succsessfuly";
     }
-    public List<Employee> getAllEmployee(){
+
+    public List<Employee> getAllEmployee() {
         return employeeRepository.findAll();
-
     }
-    public Optional<Employee> getById(long id){
+
+    public String verification(Employee emp) {
+        if (emp == null) {
+            return "Employee data missing";
+        }
+        return login(emp.getEmpId(), emp.getPassword());
+    }
+
+    public Optional<Employee> getById(long id) {
         return employeeRepository.findById(id);
-
     }
-    public String deletebyid(long id){
+
+    public String deletebyid(long id) {
         employeeRepository.deleteById(id);
         return "Done";
     }
-    public String deleteall(){
+
+    public String deleteall() {
         employeeRepository.deleteAll();
         return "Done";
     }
@@ -50,12 +55,4 @@ public class EmployeeService {
         }
         return "Employee not found";
     }
-
-    public String verification(Employee emp) {
-        if (emp == null) {
-            return "Employee data missing";
-        }
-        return login(emp.getEmp_id(), emp.getPassword());
-    }
-
 }
