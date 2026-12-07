@@ -35,7 +35,7 @@ public class AttendanceController {
         return attendanceService.getByEmployeeId(empid);
     }
 
-    @GetMapping("/monthly/{empid}")
+    @GetMapping({"/monthly/{empid}", "/employee/{empid}/monthly"})
     public MonthlyAttendanceResponse getMonthlyAttendance(
             @PathVariable Long empid,
             @RequestParam int month,

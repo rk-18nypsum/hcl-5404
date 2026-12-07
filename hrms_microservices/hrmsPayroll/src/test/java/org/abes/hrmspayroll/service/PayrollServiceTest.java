@@ -101,7 +101,7 @@ class PayrollServiceTest {
     void calculateSalaryFromAttendance_usesAttendanceClientPresentDays() {
         SalaryStructure structure = buildStructure(5L, "15000.00", "5000.00", "0.00", "1000.00", "0.00");
         AttendanceResponse attendance = new AttendanceResponse();
-        attendance.setEmployeeId(5L);
+        attendance.setEmpId(5L);
         attendance.setPresentDays(19);
 
         when(attendanceClient.getMonthlyAttendance(5L, 12, 2026)).thenReturn(attendance);

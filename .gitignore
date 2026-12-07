@@ -29,3 +29,5 @@ node_modules/
 target/
 build/
 .gradle/
+.env
+
